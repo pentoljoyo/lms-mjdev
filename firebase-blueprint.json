@@ -1,0 +1,1156 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil publik peserta atau pengajar tanpa informasi PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "photoURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "photoURL", "bio", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Data PII privat milik pengguna yang hanya dapat diakses pemilik atau admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Konfigurasi nama aplikasi dan branding global yang hanya dapat diubah oleh Admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": ["platform"]
+        },
+        "appName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "appName", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Daftar email admin aplikasi yang berhak mengelola persetujuan kelas, laporan, dan admin lain.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "addedByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "email", "note", "addedByUid", "addedByEmail", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Kelas daring beserta metadata jadwal sesi langsung.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Rekayasa Perangkat Lunak", "Sains Data", "Desain Sistem", "Manajemen Proyek", "Umum"]
+        },
+        "instructorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "instructorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "coverImage": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "scheduleText": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "liveSessionTitle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 150
+        },
+        "liveSessionUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "liveSessionActive": {
+          "type": "boolean"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "private"]
+        },
+        "moduleCount": {
+          "type": "integer"
+        },
+        "quizCount": {
+          "type": "integer"
+        },
+        "coursePrice": {
+          "type": "integer"
+        },
+        "certificateEnabled": {
+          "type": "boolean"
+        },
+        "certificatePrice": {
+          "type": "integer"
+        },
+        "certificateRequirementMode": {
+          "type": "string",
+          "enum": ["all_modules", "specific_modules", "min_percentage"]
+        },
+        "certificateRequiredModuleIds": {
+          "type": "array"
+        },
+        "certificateMinModulePercentage": {
+          "type": "integer"
+        },
+        "certificateMinQuizScore": {
+          "type": "integer"
+        },
+        "certificateRequireLiveAttendance": {
+          "type": "boolean"
+        },
+        "certificateLayout": {
+          "type": "string",
+          "enum": ["classic_frame", "editorial_split", "minimal_executive"]
+        },
+        "certificateBackgroundStyle": {
+          "type": "string",
+          "enum": ["clean_paper", "warm_parchment", "slate_editorial", "navy_prestige", "custom_image"]
+        },
+        "certificateBackgroundUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "certificateAccentColor": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "certificateLogoUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "certificateSignatureUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "certificateSignerTitle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "certificateQrEnabled": {
+          "type": "boolean"
+        },
+        "approvalStatus": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected", "inactive"]
+        },
+        "approvalNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "approvedByEmail": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "title",
+        "subtitle",
+        "description",
+        "category",
+        "instructorId",
+        "instructorName",
+        "coverImage",
+        "scheduleText",
+        "liveSessionTitle",
+        "liveSessionUrl",
+        "liveSessionActive",
+        "visibility",
+        "moduleCount",
+        "quizCount",
+        "coursePrice",
+        "certificateEnabled",
+        "certificatePrice",
+        "certificateRequirementMode",
+        "certificateRequiredModuleIds",
+        "certificateMinModulePercentage",
+        "certificateMinQuizScore",
+        "certificateRequireLiveAttendance",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Keanggotaan peserta dalam kelas daring beserta progres modul dan presensi.",
+      "type": "object",
+      "properties": {
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "instructorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed"]
+        },
+        "completedModuleIds": {
+          "type": "array"
+        },
+        "attendedSessions": {
+          "type": "array"
+        },
+        "enrolledAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "courseId",
+        "userId",
+        "instructorId",
+        "studentName",
+        "status",
+        "completedModuleIds",
+        "attendedSessions",
+        "enrolledAt",
+        "updatedAt"
+      ]
+    },
+    "CourseModule": {
+      "title": "CourseModule",
+      "description": "Modul pembelajaran atau sesi kelas daring dalam suatu mata kuliah.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "instructorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderIndex": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "type": {
+          "type": "string",
+          "enum": ["video", "bacaan", "kelas_live"]
+        },
+        "durationMinutes": {
+          "type": "integer"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "contentMarkdown": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 8000
+        },
+        "meetingSchedule": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "meetingUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "instructorId",
+        "orderIndex",
+        "title",
+        "type",
+        "durationMinutes",
+        "summary",
+        "contentMarkdown",
+        "meetingSchedule",
+        "meetingUrl",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Kuis atau ujian dengan kunci jawaban dan rubrik penilaian otomatis.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "instructorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "passingScore": {
+          "type": "integer"
+        },
+        "durationMinutes": {
+          "type": "integer"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "questions": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "instructorId",
+        "title",
+        "description",
+        "passingScore",
+        "durationMinutes",
+        "isPublic",
+        "questions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizSubmission": {
+      "title": "QuizSubmission",
+      "description": "Hasil pengerjaan kuis dan skor penilaian otomatis yang bersifat final.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "instructorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "score": {
+          "type": "number"
+        },
+        "earnedPoints": {
+          "type": "number"
+        },
+        "maxPoints": {
+          "type": "number"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["graded"]
+        },
+        "answers": {
+          "type": "array"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "quizId",
+        "quizTitle",
+        "instructorId",
+        "studentId",
+        "studentName",
+        "score",
+        "earnedPoints",
+        "maxPoints",
+        "passed",
+        "status",
+        "answers",
+        "submittedAt"
+      ]
+    },
+    "DiscussionThread": {
+      "title": "DiscussionThread",
+      "description": "Utas diskusi kelas dengan dukungan kategori, sematan, dan status terjawab.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "instructorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "body": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5000
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Tanya Jawab", "Diskusi Materi", "Tugas & Kuis", "Pengumuman"]
+        },
+        "moduleTitle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "isPinned": {
+          "type": "boolean"
+        },
+        "isResolved": {
+          "type": "boolean"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "replyCount": {
+          "type": "integer"
+        },
+        "upvoterIds": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "instructorId",
+        "authorId",
+        "authorName",
+        "title",
+        "body",
+        "category",
+        "moduleTitle",
+        "isPinned",
+        "isResolved",
+        "isPublic",
+        "replyCount",
+        "upvoterIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ThreadReply": {
+      "title": "ThreadReply",
+      "description": "Balasan pada utas forum diskusi kelas.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "threadId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "instructorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "authorRoleLabel": {
+          "type": "string",
+          "enum": ["Pengajar", "Peserta"]
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "isAcceptedAnswer": {
+          "type": "boolean"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "upvoterIds": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "threadId",
+        "instructorId",
+        "authorId",
+        "authorName",
+        "authorRoleLabel",
+        "body",
+        "isAcceptedAnswer",
+        "isPublic",
+        "upvoterIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Sertifikat kelulusan otomatis dengan tanda tangan verifikasi server.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serialCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "instructorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "instructorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "completionSummary": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240
+        },
+        "verificationSignature": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "issuedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "serialCode",
+        "courseId",
+        "courseCode",
+        "courseTitle",
+        "instructorId",
+        "instructorName",
+        "studentId",
+        "studentName",
+        "completionSummary",
+        "verificationSignature",
+        "issuedAt"
+      ]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Tugas upload file berbasis Google Drive untuk dikumpulkan peserta.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "instructorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 3000
+        },
+        "dueDateText": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "maxScore": {
+          "type": "integer"
+        },
+        "allowedFormatsHint": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "instructorId",
+        "title",
+        "description",
+        "dueDateText",
+        "maxScore",
+        "allowedFormatsHint",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AssignmentSubmission": {
+      "title": "AssignmentSubmission",
+      "description": "Pengumpulan file tugas Google Drive peserta beserta tautan publik ke pengajar dan nilai.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assignmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assignmentTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "instructorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "driveFileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "driveFileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "driveMimeType": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 150
+        },
+        "driveFileSize": {
+          "type": "integer"
+        },
+        "driveViewUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "driveDownloadUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "sharedPublicly": {
+          "type": "boolean"
+        },
+        "studentNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "graded"]
+        },
+        "score": {
+          "type": "integer"
+        },
+        "feedback": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "assignmentId",
+        "assignmentTitle",
+        "instructorId",
+        "studentId",
+        "studentName",
+        "driveFileId",
+        "driveFileName",
+        "driveMimeType",
+        "driveFileSize",
+        "driveViewUrl",
+        "driveDownloadUrl",
+        "sharedPublicly",
+        "studentNote",
+        "status",
+        "score",
+        "feedback",
+        "submittedAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil publik peserta dan pengajar LMS."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Informasi PII privat pengguna."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Daftar kelas daring beserta konfigurasi harga dan prasyarat sertifikat."
+    },
+    "/courses/{courseId}/enrollments/{userId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Data pendaftaran peserta, progres modul, dan presensi kelas."
+    },
+    "/courses/{courseId}/modules/{moduleId}": {
+      "schema": { "$ref": "#/entities/CourseModule" },
+      "description": "Materi pembelajaran dan jadwal sesi kelas daring."
+    },
+    "/courses/{courseId}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/Quiz" },
+      "description": "Kuis penilaian otomatis untuk setiap kelas."
+    },
+    "/courses/{courseId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/QuizSubmission" },
+      "description": "Riwayat nilai dan jawaban penilaian otomatis peserta."
+    },
+    "/courses/{courseId}/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/Assignment" },
+      "description": "Daftar tugas pengumpulan file melalui Google Drive peserta."
+    },
+    "/courses/{courseId}/assignmentSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/AssignmentSubmission" },
+      "description": "Pengumpulan file tugas Google Drive beserta tautan publik dan penilaian pengajar."
+    },
+    "/courses/{courseId}/threads/{threadId}": {
+      "schema": { "$ref": "#/entities/DiscussionThread" },
+      "description": "Topik forum diskusi dalam kelas."
+    },
+    "/courses/{courseId}/threads/{threadId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/ThreadReply" },
+      "description": "Balasan pada topik forum diskusi."
+    },
+    "/courses/{courseId}/certificates/{userId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Sertifikat kelulusan peserta per kelas."
+    },
+    "/certificateRegistry/{serialCode}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Registri verifikasi keaslian sertifikat berdasarkan nomor seri."
+    },
+    "/appSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Pengaturan nama aplikasi global yang dikelola Admin."
+    },
+    "/adminUsers/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Daftar email admin platform yang dikelola secara ketat oleh Admin terverifikasi."
+    }
+  }
+}
